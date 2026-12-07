@@ -256,7 +256,7 @@ var RATES = {
 
 var PRODUCTS = [
   { id: 1, name: "hoodie black and white", price: 4000, img: "صورة1.Png" },
-  { id: 2, name: "hoodie SPYER", price: 4300, img: "صورة2.png" }
+  { id: 2, name: "hoodie SPYER", price: 4500, img: "صورة2.png" }
 ];
 var SIZES = ["S", "M", "L", "XL"];
 
