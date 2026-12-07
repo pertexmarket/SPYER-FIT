@@ -56,11 +56,6 @@
   .sizebox { display:none; background:var(--panel2); border:1px solid var(--gray); border-radius:14px; padding:14px; margin-bottom:10px; }
   .card.in-cart .sizebox { display:block; }
   .sizebox .sb-title { font-size:13px; font-weight:800; color:var(--white); margin-bottom:10px; }
-  .slide-row { margin-bottom:12px; }
-  .slide-head { display:flex; justify-content:space-between; font-size:13px; font-weight:700; color:var(--gray-light); margin-bottom:6px; }
-  .slide-head b { color:var(--white); font-size:15px; }
-  input[type=range] { width:100%; accent-color:var(--red); height:28px; direction:ltr; }
-  .size-result { text-align:center; font-size:12px; color:var(--gray-light); margin-bottom:8px; }
   .size-chips { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; direction:ltr; }
   .chip { padding:10px 0; border:2px solid var(--gray); border-radius:12px; background:var(--bg); color:var(--gray-light); font-family:inherit; font-size:15px; font-weight:900; cursor:pointer; }
   .chip.active { border-color:var(--red); background:var(--red); color:#fff; box-shadow:0 0 14px rgba(214,42,42,.45); }
@@ -261,7 +256,7 @@ var PRODUCTS = [
 var SIZES = ["S", "M", "L", "XL"];
 
 var cart = {};   // id -> qty
-var sel = {};    // id -> {h, w, size, ready}
+var sel = {};    // id -> {size, ready}
 var currentDeliveryType = null;
 
 function closeIntro() {
@@ -273,14 +268,6 @@ function closeIntro() {
 }
 setTimeout(closeIntro, 2800);
 
-/* مقترح المقاس حسب الطول والوزن */
-function calcSize(h, w) {
-  var score = w + (h - 170) * 0.5;
-  if (score < 60) return "S";
-  if (score < 75) return "M";
-  if (score < 90) return "L";
-  return "XL";
-}
 function taille(s) { return (s === "S" || s === "M") ? "taille1" : "taille2"; }
 
 /* يجرّب عدة صيغ لاسم الصورة (حروف كبيرة/صغيرة وامتدادات مختلفة) */
@@ -308,9 +295,9 @@ function nextImg(el, name) {
 function renderProducts() {
   var html = '';
   PRODUCTS.forEach(function(p) {
-    sel[p.id] = { h: 170, w: 70, size: calcSize(170, 70), ready: false };
+    sel[p.id] = { size: null, ready: false };
     var chips = SIZES.map(function(s) {
-      return '<button type="button" class="chip' + (s === sel[p.id].size ? ' active' : '') + '" data-s="' + s + '" onclick="chooseSize(' + p.id + ',\'' + s + '\')">' + s + '</button>';
+      return '<button type="button" class="chip" data-s="' + s + '" onclick="chooseSize(' + p.id + ',\'' + s + '\')">' + s + '</button>';
     }).join('');
     html += '<div class="card" id="card-' + p.id + '">' +
       '<div class="img-wrap"><img src="' + encodeURI(imgCandidates(p.img)[0]) + '" data-i="0" alt="' + p.name + '" onerror="nextImg(this,\'' + p.img + '\')"></div>' +
@@ -318,12 +305,7 @@ function renderProducts() {
       '<div class="p-price">' + p.price + ' دج</div>' +
       '<div class="qty"><button onclick="changeQty(' + p.id + ',-1)" aria-label="إنقاص">−</button><span id="qty-' + p.id + '">0</span><button onclick="changeQty(' + p.id + ',1)" aria-label="زيادة">+</button></div>' +
       '<div class="sizebox" id="sizebox-' + p.id + '">' +
-        '<div class="sb-title">📏 اعرف مقاسك المناسب</div>' +
-        '<div class="slide-row"><div class="slide-head"><span>الطول</span><b><span id="hv-' + p.id + '">170</span> سم</b></div>' +
-          '<input type="range" min="140" max="210" value="170" oninput="onSlide(' + p.id + ')" id="h-' + p.id + '" aria-label="الطول"></div>' +
-        '<div class="slide-row"><div class="slide-head"><span>الوزن</span><b><span id="wv-' + p.id + '">70</span> كغ</b></div>' +
-          '<input type="range" min="35" max="150" value="70" oninput="onSlide(' + p.id + ')" id="w-' + p.id + '" aria-label="الوزن"></div>' +
-        '<div class="size-result" id="sr-' + p.id + '">حرّك الشريطين لمعرفة المقاس المناسب لك</div>' +
+        '<div class="sb-title">📏 اختر مقاسك</div>' +
         '<div class="size-chips" id="chips-' + p.id + '">' + chips + '</div>' +
       '</div>' +
       '<button class="buy" onclick="buyNow(' + p.id + ')">⚡ اشتري الآن</button>' +
@@ -338,21 +320,8 @@ function paintChips(id) {
   });
 }
 
-function onSlide(id) {
-  var h = +document.getElementById('h-' + id).value;
-  var w = +document.getElementById('w-' + id).value;
-  sel[id].h = h; sel[id].w = w; sel[id].ready = true;
-  sel[id].size = calcSize(h, w);
-  document.getElementById('hv-' + id).innerText = h;
-  document.getElementById('wv-' + id).innerText = w;
-  document.getElementById('sr-' + id).innerHTML = 'المقاس المناسب لك: <b style="color:#d62a2a;font-size:16px;">' + sel[id].size + '</b>';
-  paintChips(id);
-  updateCartUI();
-}
-
 function chooseSize(id, s) {
   sel[id].size = s; sel[id].ready = true;
-  document.getElementById('sr-' + id).innerHTML = 'المقاس المختار: <b style="color:#d62a2a;font-size:16px;">' + s + '</b>';
   paintChips(id);
   updateCartUI();
 }
@@ -396,7 +365,7 @@ function updateCartUI() {
   var html = '';
   if (!items.length) html = '<div class="empty">لم تختر أي منتج بعد</div>';
   items.forEach(function(i) {
-    var info = i.s.ready ? 'المقاس: ' + i.s.size + ' — الطول ' + i.s.h + ' سم — الوزن ' + i.s.w + ' كغ' : 'لم يتم تحديد المقاس بعد';
+    var info = i.s.ready ? 'المقاس: ' + i.s.size : 'لم يتم تحديد المقاس بعد';
     html += '<div class="line"><span><span dir="ltr">' + i.p.name + '</span> × ' + i.qty + '<small>' + info + '</small></span><span>' + i.lineTotal + ' دج</span></div>';
   });
   document.getElementById('cart-lines').innerHTML = html;
@@ -467,7 +436,7 @@ function calculateTotal() {
   document.getElementById('sum-total').innerText = (sub + cost) + ' دج';
 
   if (!allSizesReady()) {
-    hint.innerText = 'يرجى تحديد الطول والوزن (أو اختيار المقاس) تحت كل هودي.';
+    hint.innerText = 'يرجى اختيار المقاس تحت كل هودي.';
     btn.disabled = true;
     return;
   }
@@ -484,7 +453,7 @@ function sendOrder() {
 
   if (!name || !phone) { alert('يرجى كتابة الاسم ورقم الهاتف'); return; }
   if (!items.length) { alert('يرجى اختيار منتج واحد على الأقل'); return; }
-  if (!allSizesReady()) { alert('يرجى تحديد المقاس'); return; }
+  if (!allSizesReady()) { alert('يرجى اختيار المقاس'); return; }
 
   var deliveryText = currentDeliveryType === 'home' ? 'توصيل للمنزل' : 'توصيل للمكتب';
   var cost = currentDeliveryType === 'home' ? RATES[wilaya][0] : RATES[wilaya][1];
@@ -496,7 +465,7 @@ function sendOrder() {
 
   var itemsText = items.map(function(i) {
     return '• ' + i.p.name + ' × ' + i.qty + ' = ' + i.lineTotal + ' دج\n' +
-           '   📏 المقاس: ' + taille(i.s.size) + ' (الطول ' + i.s.h + ' سم، الوزن ' + i.s.w + ' كغ)';
+           '   📏 المقاس: ' + i.s.size + ' (' + taille(i.s.size) + ')';
   }).join('\n');
 
   var message = '🛒 طلبية جديدة — SPYER\n\n' +
