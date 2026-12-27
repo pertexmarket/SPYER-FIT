@@ -1,193 +1,22 @@
-(function () {
-// ===== المنتج الثالث: غيّر السعر والصور من هنا =====
-PRODUCTS.push({ id: 3, name: "ensemble SPYER", price: 7000, img: "صورة3.png", cat: "ensemble" });
-// 4 صور إضافية لكل منتج
-var GALLERY = {
-  1: ["صورة1-1.png", "صورة1-2.png", "صورة1-3.png", "صورة1-4.png"],
-  2: ["صورة2-1.png", "صورة2-2.png", "صورة2-3.png", "صورة2-4.png"],
-  3: ["صورة3-1.png", "صورة3-2.png", "صورة3-3.png", "صورة3-4.png"]
-};
-
-var css = document.createElement('style');
-css.textContent = `
-.card{position:relative}
-.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:0;overflow:hidden;opacity:0;transition:.4s}
-.card.in-cart .gal{max-height:160px;opacity:1;margin-bottom:12px}
-.gal button{aspect-ratio:1;border:2px solid var(--gray);border-radius:10px;background:#000;overflow:hidden;padding:0;color:var(--gray-light)}
-.gal button.on{border-color:var(--red)}
-.gal img{width:100%;height:100%;object-fit:cover}
-.sq{animation:sq .4s}
-@keyframes sq{30%{transform:scale(1.18,.78)}60%{transform:scale(.92,1.08)}}
-.hold{position:relative;overflow:hidden;border:1px solid var(--red);background:none;color:#fff;border-radius:8px;padding:2px 8px;font:700 11px Cairo,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;align-self:center}
-.hold::before{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:right;z-index:-1}
-.hold{z-index:0}
-.hold.go::before{transform:scaleX(1);transition:transform 1s linear}
-.bar{display:flex;gap:8px;align-items:center;margin-bottom:-8px}
-.tabs{position:relative;display:flex;flex:1;background:var(--panel);border-radius:12px;padding:4px}
-.tabs button{flex:1;position:relative;z-index:1;border:0;background:none;color:#fff;font:800 13px Cairo,sans-serif;padding:8px 0}
-.glide{position:absolute;top:4px;bottom:4px;background:var(--red);border-radius:9px;transition:.35s cubic-bezier(.3,1.4,.5,1)}
-.find{display:flex;background:var(--panel);border-radius:12px;height:44px}
-.find input{width:0;border:0;background:none;color:#fff;font-family:Cairo,sans-serif;outline:0;padding:0;transition:.4s}
-.find.open input{width:120px;padding:0 10px}
-.find button{width:44px;border:0;background:none;font-size:18px}
-.fab{position:fixed;left:14px;bottom:88px;z-index:60;width:52px;height:52px;border-radius:26px;background:var(--red);overflow:hidden;transition:.4s cubic-bezier(.3,1.3,.5,1)}
-.fab.open{width:170px;height:220px;border-radius:18px}
-.fab>button{position:absolute;bottom:0;left:0;width:52px;height:52px;border:0;background:none;color:#fff;font-size:22px}
-.fab nav{width:170px;padding:10px;opacity:0;visibility:hidden;transition:.25s}
-.fab.open nav{opacity:1;visibility:visible}
-.fab a{display:block;padding:8px;color:#fff;text-decoration:none;font:800 14px Cairo,sans-serif}
-.sk{position:relative}
-.sk::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#151618 30%,#2d3034 50%,#151618 70%) 0 0/200% 100%;animation:sh 1.2s linear infinite}
-.sk{width:100%}
-@keyframes sh{to{background-position:-200% 0}}
-.img-wrap{touch-action:pan-y}
-.img-wrap img{transition:opacity .4s}
-.sk img{opacity:0}
-.submit.loading{background:linear-gradient(var(--red),var(--red)) right/0 100% no-repeat var(--gray);opacity:1;animation:load 8s ease-out forwards}
-@keyframes load{to{background-size:92% 100%}}
-.heart{position:absolute;top:20px;left:20px;z-index:2;width:42px;height:42px;border:0;background:none;padding:0}
-.heart svg{width:100%;height:100%}
-.heart .liq{transform:translateY(24px);transition:transform .9s}
-.heart.on .liq{transform:translateY(0)}
-.heart .wave{animation:wave 1.2s linear infinite}
-@keyframes wave{to{transform:translateX(-12px)}}
-.spider-wrap svg{pointer-events:auto;touch-action:none;cursor:grab}
-.thread.spring{transition:height .9s cubic-bezier(.3,2.4,.4,1)}
-@media(prefers-reduced-motion:reduce){.sq,.sk::after,.heart .wave{animation:none}}
-`;
-document.head.appendChild(css);
-
-function el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }
-
-// حذف بالضغط المطوّل
-var oldUpdate = updateCartUI;
-updateCartUI = function () {
-  oldUpdate();
-  var items = getCartItems();
-  document.querySelectorAll('#cart-lines .line').forEach(function (line, i) {
-    var b = el('<button type="button" class="hold">اضغط مطولاً للحذف</button>'), t;
-    function stop() { clearTimeout(t); b.classList.remove('go'); }
-    b.onpointerdown = function () {
-      b.classList.add('go');
-      t = setTimeout(function () { setQty(items[i].p.id, 0); }, 1000);
-    };
-    b.onpointerup = b.onpointerleave = b.onpointercancel = stop;
-    line.appendChild(b);
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>دمج كود SPYER</title>
+<style>body{font-family:sans-serif;max-width:520px;margin:auto;padding:20px;line-height:1.8}textarea{width:100%;height:240px;direction:ltr}button,a{display:inline-block;margin:8px 0 8px 8px;padding:10px 16px;font-size:16px}</style></head><body>
+<h3>1. اختر ملف index.html الأصلي</h3><input type="file" id="f" accept=".html,.htm">
+<p id="msg"></p><div id="res" hidden><textarea id="out" readonly></textarea><button id="copy">نسخ الكود كامل</button><a id="dl" download="index.html">تحميل index.html</a></div>
+<script>
+var ADDON="(function () {\n// ===== المنتج الثالث: غيّر السعر والصور من هنا =====\nPRODUCTS.push({ id: 3, name: \"ensemble SPYER\", price: 5500, img: \"صورة3.png\", cat: \"ensemble\" });\n// 4 صور إضافية لكل منتج\nvar GALLERY = {\n  1: [\"صورة1-1.png\", \"صورة1-2.png\", \"صورة1-3.png\", \"صورة1-4.png\"],\n  2: [\"صورة2-1.png\", \"صورة2-2.png\", \"صورة2-3.png\", \"صورة2-4.png\"],\n  3: [\"صورة3-1.png\", \"صورة3-2.png\", \"صورة3-3.png\", \"صورة3-4.png\"]\n};\n\nvar css = document.createElement('style');\ncss.textContent = `\n.card{position:relative}\n.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-height:0;overflow:hidden;opacity:0;transition:.4s}\n.card.in-cart .gal{max-height:160px;opacity:1;margin-bottom:12px}\n.gal button{aspect-ratio:1;border:2px solid var(--gray);border-radius:10px;background:#000;overflow:hidden;padding:0;color:var(--gray-light)}\n.gal button.on{border-color:var(--red)}\n.gal img{width:100%;height:100%;object-fit:cover}\n.sq{animation:sq .4s}\n@keyframes sq{30%{transform:scale(1.18,.78)}60%{transform:scale(.92,1.08)}}\n.hold{position:relative;overflow:hidden;border:1px solid var(--red);background:none;color:#fff;border-radius:8px;padding:2px 8px;font:700 11px Cairo,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;align-self:center}\n.hold::before{content:\"\";position:absolute;inset:0;background:var(--red);transform:scaleX(0);transform-origin:right;z-index:-1}\n.hold{z-index:0}\n.hold.go::before{transform:scaleX(1);transition:transform 1s linear}\n.bar{display:flex;gap:8px;align-items:center;margin-bottom:-8px}\n.tabs{position:relative;display:flex;flex:1;background:var(--panel);border-radius:12px;padding:4px}\n.tabs button{flex:1;position:relative;z-index:1;border:0;background:none;color:#fff;font:800 13px Cairo,sans-serif;padding:8px 0}\n.glide{position:absolute;top:4px;bottom:4px;background:var(--red);border-radius:9px;transition:.35s cubic-bezier(.3,1.4,.5,1)}\n.find{display:flex;background:var(--panel);border-radius:12px;height:44px}\n.find input{width:0;border:0;background:none;color:#fff;font-family:Cairo,sans-serif;outline:0;padding:0;transition:.4s}\n.find.open input{width:120px;padding:0 10px}\n.find button{width:44px;border:0;background:none;font-size:18px}\n.fab{position:fixed;left:14px;bottom:88px;z-index:60;width:52px;height:52px;border-radius:26px;background:var(--red);overflow:hidden;transition:.4s cubic-bezier(.3,1.3,.5,1)}\n.fab.open{width:170px;height:220px;border-radius:18px}\n.fab>button{position:absolute;bottom:0;left:0;width:52px;height:52px;border:0;background:none;color:#fff;font-size:22px}\n.fab nav{width:170px;padding:10px;opacity:0;visibility:hidden;transition:.25s}\n.fab.open nav{opacity:1;visibility:visible}\n.fab a{display:block;padding:8px;color:#fff;text-decoration:none;font:800 14px Cairo,sans-serif}\n.sk{position:relative}\n.sk::after{content:\"\";position:absolute;inset:0;background:linear-gradient(100deg,#151618 30%,#2d3034 50%,#151618 70%) 0 0/200% 100%;animation:sh 1.2s linear infinite}\n.sk{width:100%}\n@keyframes sh{to{background-position:-200% 0}}\n.img-wrap{touch-action:pan-y}\n.img-wrap img{transition:opacity .4s}\n.sk img{opacity:0}\n.submit.loading{background:linear-gradient(var(--red),var(--red)) right/0 100% no-repeat var(--gray);opacity:1;animation:load 8s ease-out forwards}\n@keyframes load{to{background-size:92% 100%}}\n.heart{position:absolute;top:20px;left:20px;z-index:2;width:42px;height:42px;border:0;background:none;padding:0}\n.heart svg{width:100%;height:100%}\n.heart .liq{transform:translateY(24px);transition:transform .9s}\n.heart.on .liq{transform:translateY(0)}\n.heart .wave{animation:wave 1.2s linear infinite}\n@keyframes wave{to{transform:translateX(-12px)}}\n.spider-wrap svg{pointer-events:auto;touch-action:none;cursor:grab}\n.thread.spring{transition:height .9s cubic-bezier(.3,2.4,.4,1)}\nbody.locked{overflow:hidden}\n.box{position:fixed;inset:0;z-index:300;background:rgba(0,0,0,.95);display:flex;align-items:center;justify-content:center;overflow:hidden}\n.box img{max-width:100%;max-height:85%;object-fit:contain;color:#fff;transition:transform .3s;touch-action:none;cursor:zoom-in}\n.box img.zoom{transform:scale(2.2);cursor:zoom-out}\n.box button{position:absolute;z-index:1;width:46px;height:46px;border:0;border-radius:23px;background:#d62a2a;color:#fff;font-size:28px}\n.box .x{top:16px;right:16px}.box .prev{left:10px;bottom:20px}.box .next{right:10px;bottom:20px}\n.box span{position:absolute;bottom:32px;color:#fff}\n@media(prefers-reduced-motion:reduce){.sq,.sk::after,.heart .wave{animation:none}}\n`;\ndocument.head.appendChild(css);\n\nfunction el(html) { var d = document.createElement('div'); d.innerHTML = html; return d.firstElementChild; }\n\n// عرض الصورة مكبّرة\nfunction openBox(list, n) {\n  var box = el('<div class=\"box\" role=\"dialog\" aria-modal=\"true\" dir=\"ltr\"><img alt=\"الصورة غير موجودة\"><button class=\"x\" aria-label=\"إغلاق\">×<\/button><button class=\"prev\" aria-label=\"السابق\">‹<\/button><button class=\"next\" aria-label=\"التالي\">›<\/button><span><\/span><\/div>');\n  var img = box.querySelector('img'), x0 = null;\n  function show(i) {\n    n = (i + list.length) % list.length;\n    img.classList.remove('zoom');\n    img.src = encodeURI(list[n]);\n    box.querySelector('span').textContent = (n + 1) + ' / ' + list.length;\n  }\n  function close() { box.remove(); document.body.classList.remove('locked'); document.removeEventListener('keydown', key); }\n  function key(e) { if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(n - 1); if (e.key === 'ArrowRight') show(n + 1); }\n  box.querySelector('.x').onclick = close;\n  box.querySelector('.prev').onclick = function () { show(n - 1); };\n  box.querySelector('.next').onclick = function () { show(n + 1); };\n  box.onclick = function (e) { if (e.target === box) close(); };\n  img.onclick = function () { img.classList.toggle('zoom'); };\n  img.onpointerdown = function (e) { x0 = e.clientX; };\n  img.onpointerup = function (e) { if (x0 !== null && Math.abs(e.clientX - x0) > 50 && !img.classList.contains('zoom')) { show(n + (e.clientX < x0 ? 1 : -1)); img.onclick = null; setTimeout(function () { img.onclick = function () { img.classList.toggle('zoom'); }; }, 50); } x0 = null; };\n  img.draggable = false;\n  document.addEventListener('keydown', key);\n  document.body.classList.add('locked');\n  document.body.appendChild(box);\n  show(n);\n}\n\n// حذف بالضغط المطوّل\nvar oldUpdate = updateCartUI;\nupdateCartUI = function () {\n  oldUpdate();\n  var items = getCartItems();\n  document.querySelectorAll('#cart-lines .line').forEach(function (line, i) {\n    var b = el('<button type=\"button\" class=\"hold\">اضغط مطولاً للحذف<\/button>'), t;\n    function stop() { clearTimeout(t); b.classList.remove('go'); }\n    b.onpointerdown = function () {\n      b.classList.add('go');\n      t = setTimeout(function () { setQty(items[i].p.id, 0); }, 1000);\n    };\n    b.onpointerup = b.onpointerleave = b.onpointercancel = stop;\n    line.appendChild(b);\n  });\n};\n\n// إذا لم توجد الصورة نزيل الهيكل\nvar oldNext = nextImg;\nnextImg = function (img, name) {\n  var wrap = img.parentElement;\n  oldNext(img, name);\n  if (!img.onerror) wrap.classList.remove('sk');\n};\n\ndocument.addEventListener('DOMContentLoaded', function () {\n  PRODUCTS.forEach(function (p) {\n    var card = document.getElementById('card-' + p.id);\n    var wrap = card.querySelector('.img-wrap'), main = wrap.querySelector('img');\n\n    // Skeleton\n    wrap.classList.add('sk');\n    main.draggable = false;\n    main.addEventListener('load', function () { wrap.classList.remove('sk'); });\n    if (main.complete && main.naturalWidth) wrap.classList.remove('sk');\n\n    // معرض الصور الأربع\n    var gal = el('<div class=\"gal\"><\/div>');\n    GALLERY[p.id].forEach(function (src, n) {\n      var b = el('<button type=\"button\"><img alt=\"صورة ' + (n + 1) + '\" src=\"' + encodeURI(src) + '\"><\/button>');\n      b.onclick = function () { openBox(GALLERY[p.id], n); };\n      b.querySelector('img').onerror = function () { b.textContent = n + 1; };\n      gal.appendChild(b);\n    });\n    wrap.after(gal);\n\n    // القلب السائل\n    var h = el('<button type=\"button\" class=\"heart\" aria-label=\"المفضلة\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\"><clipPath id=\"hc' + p.id + '\"><path d=\"M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z\"/><\/clipPath><g clip-path=\"url(#hc' + p.id + ')\"><g class=\"liq\"><path class=\"wave\" fill=\"#d62a2a\" d=\"M0 4q3-3 6 0t6 0t6 0t6 0t6 0t6 0V30H0z\"/><\/g><\/g><path fill=\"none\" stroke=\"#fff\" stroke-width=\"1.5\" d=\"M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z\"/><\/svg><\/button>');\n    h.onclick = function () { h.setAttribute('aria-pressed', h.classList.toggle('on')); };\n    card.appendChild(h);\n\n    // الإمالة بالسحب\n    wrap.onpointermove = function (e) {\n      var r = wrap.getBoundingClientRect();\n      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;\n      card.style.transform = 'perspective(700px) rotateY(' + x * 10 + 'deg) rotateX(' + -y * 10 + 'deg)';\n    };\n    wrap.onpointerleave = wrap.onpointerup = wrap.onpointercancel = function () { card.style.transform = ''; };\n  });\n\n  // التبويب المنزلق + البحث\n  var bar = el('<div class=\"bar\"><div class=\"tabs\"><i class=\"glide\"><\/i><button data-c=\"\">الكل<\/button><button data-c=\"hoodie\">هوديز<\/button><button data-c=\"ensemble\">أونصومبل<\/button><\/div><div class=\"find\"><input placeholder=\"ابحث...\" aria-label=\"بحث\"><button type=\"button\" aria-label=\"بحث\">🔍<\/button><\/div><\/div>');\n  document.getElementById('products').before(bar);\n  var cat = '', input = bar.querySelector('input'), glide = bar.querySelector('.glide');\n  var tabs = bar.querySelectorAll('.tabs button');\n  function filter() {\n    var q = input.value.trim().toLowerCase();\n    PRODUCTS.forEach(function (p) {\n      var ok = (!cat || (p.cat || 'hoodie') === cat) && p.name.toLowerCase().includes(q);\n      document.getElementById('card-' + p.id).style.display = ok ? '' : 'none';\n    });\n  }\n  function move(t) { glide.style.left = t.offsetLeft + 'px'; glide.style.width = t.offsetWidth + 'px'; }\n  tabs.forEach(function (t) { t.onclick = function () { cat = t.dataset.c; move(t); filter(); }; });\n  move(tabs[0]);\n  input.oninput = filter;\n  bar.querySelector('.find button').onclick = function () {\n    if (bar.querySelector('.find').classList.toggle('open')) input.focus();\n    else { input.value = ''; filter(); }\n    setTimeout(function () { move(bar.querySelector('[data-c=\"' + cat + '\"]')); }, 420);\n  };\n\n  // قائمة تخرج من الزر\n  var fab = el('<div class=\"fab\"><nav><a href=\"#order-section\">🛒 الطلب<\/a><a href=\"#\">⬆️ أعلى الصفحة<\/a><\/nav><button type=\"button\" aria-label=\"القائمة\">☰<\/button><\/div>');\n  document.querySelectorAll('.soc').forEach(function (a) {\n    var c = a.cloneNode(true); c.className = ''; \n    var s = c.querySelector('svg'); if (s) s.remove();\n    fab.querySelector('nav').appendChild(c);\n  });\n  fab.querySelector('button').onclick = function () { fab.classList.toggle('open'); };\n  fab.querySelector('nav').onclick = function () { fab.classList.remove('open'); };\n  document.body.appendChild(fab);\n\n  // انضغاط الأزرار\n  document.addEventListener('click', function (e) {\n    var b = e.target.closest('.chip,.del,.qty button,.tabs button');\n    if (!b) return;\n    b.classList.remove('sq'); void b.offsetWidth; b.classList.add('sq');\n  });\n\n  // زر يتحول إلى شريط تقدم\n  var btn = document.getElementById('submit-btn');\n  new MutationObserver(function () {\n    btn.classList.toggle('loading', btn.textContent.indexOf('جاري') === 0);\n  }).observe(btn, { childList: true });\n\n  // السحب المطاطي للعنكبوت\n  var thread = document.querySelector('.thread'), spider = document.querySelector('.spider-wrap svg');\n  spider.onpointerdown = function (e) {\n    var y = e.clientY, base = thread.offsetHeight;\n    spider.setPointerCapture(e.pointerId);\n    thread.classList.remove('spring');\n    thread.style.transition = 'none';\n    spider.onpointermove = function (ev) { thread.style.height = base + Math.max(-60, (ev.clientY - y) * .6) + 'px'; };\n    spider.onpointerup = spider.onpointercancel = function () {\n      spider.onpointermove = null;\n      thread.style.transition = '';\n      thread.classList.add('spring');\n      thread.style.height = base + 'px';\n      setTimeout(function () { thread.classList.remove('spring'); }, 900);\n    };\n  };\n});\n})();\n";
+function $(i){return document.getElementById(i)}
+$('f').onchange=function(){
+  var file=this.files[0];if(!file)return;
+  file.text().then(function(h){
+    var i=h.toLowerCase().lastIndexOf('</body>');
+    if(i<0||h.indexOf('var PRODUCTS')<0){$('msg').textContent='هذا ليس ملف صفحتك، اختر index.html';$('res').hidden=true;return}
+    if(h.indexOf('function openBox')>-1){$('msg').textContent='التغييرات مضافة مسبقاً في هذا الملف';$('res').hidden=true;return}
+    h=h.replace(/<script src="spyer-addon\.js"><\/script>\s*/g,'');
+    i=h.toLowerCase().lastIndexOf('</body>');
+    var full=h.slice(0,i)+'<scr'+'ipt>\n'+ADDON+'</scr'+'ipt>\n'+h.slice(i);
+    $('out').value=full;$('res').hidden=false;$('msg').textContent='جاهز: هذا هو الكود كامل';
+    $('dl').href=URL.createObjectURL(new Blob([full],{type:'text/html'}));
   });
 };
-
-// إذا لم توجد الصورة نزيل الهيكل
-var oldNext = nextImg;
-nextImg = function (img, name) {
-  var wrap = img.parentElement;
-  oldNext(img, name);
-  if (!img.onerror) wrap.classList.remove('sk');
-};
-
-document.addEventListener('DOMContentLoaded', function () {
-  PRODUCTS.forEach(function (p) {
-    var card = document.getElementById('card-' + p.id);
-    var wrap = card.querySelector('.img-wrap'), main = wrap.querySelector('img'), first = null;
-
-    // Skeleton
-    wrap.classList.add('sk');
-    main.draggable = false;
-    main.addEventListener('load', function () { wrap.classList.remove('sk'); });
-    if (main.complete && main.naturalWidth) wrap.classList.remove('sk');
-
-    // معرض الصور الأربع
-    var gal = el('<div class="gal"></div>');
-    GALLERY[p.id].forEach(function (src, n) {
-      var b = el('<button type="button"><img alt="صورة ' + (n + 1) + '" src="' + encodeURI(src) + '"></button>');
-      b.onclick = function () {
-        var t = b.querySelector('img'), img = wrap.querySelector('img');
-        if (!t || !img) return;
-        first = first || img.getAttribute('src');
-        var was = b.classList.contains('on');
-        gal.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
-        b.classList.toggle('on', !was);
-        img.src = was ? first : t.src;
-      };
-      b.querySelector('img').onerror = function () { b.textContent = n + 1; };
-      gal.appendChild(b);
-    });
-    wrap.after(gal);
-
-    // القلب السائل
-    var h = el('<button type="button" class="heart" aria-label="المفضلة" aria-pressed="false"><svg viewBox="0 0 24 24"><clipPath id="hc' + p.id + '"><path d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></clipPath><g clip-path="url(#hc' + p.id + ')"><g class="liq"><path class="wave" fill="#d62a2a" d="M0 4q3-3 6 0t6 0t6 0t6 0t6 0t6 0V30H0z"/></g></g><path fill="none" stroke="#fff" stroke-width="1.5" d="M12 21C5 15 2 12 2 8a5 5 0 0 1 10-2 5 5 0 0 1 10 2c0 4-3 7-10 13z"/></svg></button>');
-    h.onclick = function () { h.setAttribute('aria-pressed', h.classList.toggle('on')); };
-    card.appendChild(h);
-
-    // الإمالة بالسحب
-    wrap.onpointermove = function (e) {
-      var r = wrap.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
-      card.style.transform = 'perspective(700px) rotateY(' + x * 10 + 'deg) rotateX(' + -y * 10 + 'deg)';
-    };
-    wrap.onpointerleave = wrap.onpointerup = wrap.onpointercancel = function () { card.style.transform = ''; };
-  });
-
-  // التبويب المنزلق + البحث
-  var bar = el('<div class="bar"><div class="tabs"><i class="glide"></i><button data-c="">الكل</button><button data-c="hoodie">هوديز</button><button data-c="ensemble">أونصومبل</button></div><div class="find"><input placeholder="ابحث..." aria-label="بحث"><button type="button" aria-label="بحث">🔍</button></div></div>');
-  document.getElementById('products').before(bar);
-  var cat = '', input = bar.querySelector('input'), glide = bar.querySelector('.glide');
-  var tabs = bar.querySelectorAll('.tabs button');
-  function filter() {
-    var q = input.value.trim().toLowerCase();
-    PRODUCTS.forEach(function (p) {
-      var ok = (!cat || (p.cat || 'hoodie') === cat) && p.name.toLowerCase().includes(q);
-      document.getElementById('card-' + p.id).style.display = ok ? '' : 'none';
-    });
-  }
-  function move(t) { glide.style.left = t.offsetLeft + 'px'; glide.style.width = t.offsetWidth + 'px'; }
-  tabs.forEach(function (t) { t.onclick = function () { cat = t.dataset.c; move(t); filter(); }; });
-  move(tabs[0]);
-  input.oninput = filter;
-  bar.querySelector('.find button').onclick = function () {
-    if (bar.querySelector('.find').classList.toggle('open')) input.focus();
-    else { input.value = ''; filter(); }
-    setTimeout(function () { move(bar.querySelector('[data-c="' + cat + '"]')); }, 420);
-  };
-
-  // قائمة تخرج من الزر
-  var fab = el('<div class="fab"><nav><a href="#order-section">🛒 الطلب</a><a href="#">⬆️ أعلى الصفحة</a></nav><button type="button" aria-label="القائمة">☰</button></div>');
-  document.querySelectorAll('.soc').forEach(function (a) {
-    var c = a.cloneNode(true); c.className = ''; 
-    var s = c.querySelector('svg'); if (s) s.remove();
-    fab.querySelector('nav').appendChild(c);
-  });
-  fab.querySelector('button').onclick = function () { fab.classList.toggle('open'); };
-  fab.querySelector('nav').onclick = function () { fab.classList.remove('open'); };
-  document.body.appendChild(fab);
-
-  // انضغاط الأزرار
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('.chip,.del,.qty button,.tabs button');
-    if (!b) return;
-    b.classList.remove('sq'); void b.offsetWidth; b.classList.add('sq');
-  });
-
-  // زر يتحول إلى شريط تقدم
-  var btn = document.getElementById('submit-btn');
-  new MutationObserver(function () {
-    btn.classList.toggle('loading', btn.textContent.indexOf('جاري') === 0);
-  }).observe(btn, { childList: true });
-
-  // السحب المطاطي للعنكبوت
-  var thread = document.querySelector('.thread'), spider = document.querySelector('.spider-wrap svg');
-  spider.onpointerdown = function (e) {
-    var y = e.clientY, base = thread.offsetHeight;
-    spider.setPointerCapture(e.pointerId);
-    thread.classList.remove('spring');
-    thread.style.transition = 'none';
-    spider.onpointermove = function (ev) { thread.style.height = base + Math.max(-60, (ev.clientY - y) * .6) + 'px'; };
-    spider.onpointerup = spider.onpointercancel = function () {
-      spider.onpointermove = null;
-      thread.style.transition = '';
-      thread.classList.add('spring');
-      thread.style.height = base + 'px';
-      setTimeout(function () { thread.classList.remove('spring'); }, 900);
-    };
-  };
-});
-})();
+$('copy').onclick=function(){$('out').select();document.execCommand('copy');$('msg').textContent='تم النسخ'};
+</script></body></html>
